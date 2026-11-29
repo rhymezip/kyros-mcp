@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "kyros-system": {
+      "command": "kyros-mcp",
+      "args": ["serve", "system"],
+      "disabled": true,
+      "risk": "low",
+      "allow_write": false,
+      "allow_network": false,
+      "private_data": false
+    },
+    "filesystem-readonly": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "disabled": true,
+      "timeout_seconds": 30.0,
+      "risk": "medium",
+      "requires_confirmation": true,
+      "allow_write": false,
+      "private_data": true
+    },
+    "remote-knowledge": {
+      "url": "https://mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_ME"
+      },
+      "disabled": true,
+      "timeout_seconds": 30.0,
+      "risk": "medium",
+      "allow_network": true
+    }
+  }
+}

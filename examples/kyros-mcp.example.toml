@@ -1,0 +1,62 @@
+# Example configuration for kyros-mcp (`HubConfig.from_toml`).
+# All fields are strictly validated (extra keys are forbidden).
+
+# Optional workspace jail root for the `workspace` built-in server.
+# Leave unset unless you explicitly want to grant workspace access.
+# workspace_root = "/path/to/your/project"
+
+confirmation_ttl_seconds = 60.0
+default_timeout_seconds = 30.0
+max_audit_events = 1000
+allow_insecure_http = false
+
+[builtins]
+system = true
+workspace = true
+web = true
+desktop = true
+
+[permissions]
+# Fail-closed defaults: enable only the capabilities your host/session needs.
+allow_write = false
+allow_network = false
+allow_private_data = false
+allow_external_servers = false
+max_risk = "high"
+denied_tools = []
+# allowed_servers = ["system", "workspace", "web", "desktop"]
+
+# ---------------------------------------------------------------------------
+# External MCP servers (disabled/commented examples)
+# Enable `permissions.allow_external_servers = true` when using external tools.
+# ---------------------------------------------------------------------------
+
+# [external_servers.filesystem]
+# transport = "stdio"
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"]
+# cwd = "/path/to/allowed/dir"
+# enabled = false
+# timeout_seconds = 30.0
+# max_output_bytes = 131072
+# risk = "medium"
+# requires_confirmation = true
+# allow_write = false
+# allow_network = false
+# private_data = true
+# [external_servers.filesystem.env]
+# NODE_ENV = "production"
+
+# [external_servers.remote_docs]
+# transport = "http"
+# url = "https://mcp.example.com/mcp"
+# enabled = false
+# timeout_seconds = 30.0
+# max_output_bytes = 131072
+# risk = "medium"
+# requires_confirmation = false
+# allow_write = false
+# allow_network = true
+# private_data = false
+# [external_servers.remote_docs.headers]
+# Authorization = "Bearer ${MCP_DOCS_TOKEN}"
