@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="kyros-mcp — Cross-Platform MCP Host, Policy Gateway &amp; Modular Server Suite">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="55%" stop-color="#111A33"/>
+      <stop offset="100%" stop-color="#0E172A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="78%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="20%" r="40%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5"/>
+
+  <!-- Top accent bar -->
+  <rect x="56" y="42" width="76" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Title & Tagline -->
+  <text x="56" y="114" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5">kyros-mcp</text>
+  <text x="56" y="156" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Cross-Platform MCP Host, Fail-Closed Policy Gateway &amp; Modular Servers</text>
+  <text x="56" y="188" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">Plug any LLM, voice engine, or external MCP server behind one verified security boundary.</text>
+
+  <!-- Feature Pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">
+    <rect x="56" y="224" width="176" height="34" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="144" y="246" text-anchor="middle" fill="#7DD3FC">Linux · Win · macOS</text>
+
+    <rect x="246" y="224" width="136" height="34" rx="8" fill="#1E293B" stroke="#818CF8" stroke-opacity="0.45"/>
+    <text x="314" y="246" text-anchor="middle" fill="#C7D2FE">MCP SDK 2.3.0</text>
+
+    <rect x="396" y="224" width="144" height="34" rx="8" fill="#1E293B" stroke="#34D399" stroke-opacity="0.45"/>
+    <text x="468" y="246" text-anchor="middle" fill="#6EE7B7">25 Modular Tools</text>
+
+    <rect x="554" y="224" width="144" height="34" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-opacity="0.45"/>
+    <text x="626" y="246" text-anchor="middle" fill="#FCD34D">Zero UI / LLM Lock</text>
+  </g>
+
+  <!-- Right-side Hub Architecture Graphic -->
+  <g transform="translate(765, 44)">
+    <!-- Connection lines -->
+    <line x1="175" y1="116" x2="72" y2="44" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2"/>
+    <line x1="175" y1="116" x2="292" y2="44" stroke="#818CF8" stroke-opacity="0.55" stroke-width="2"/>
+    <line x1="175" y1="116" x2="72" y2="192" stroke="#34D399" stroke-opacity="0.55" stroke-width="2"/>
+    <line x1="175" y1="116" x2="292" y2="192" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- Satellite nodes -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">
+      <!-- system -->
+      <rect x="8" y="16" width="128" height="44" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+      <text x="72" y="36" text-anchor="middle" fill="#E0F2FE">system</text>
+      <text x="72" y="51" text-anchor="middle" fill="#64748B" font-size="10">6 psutil tools</text>
+
+      <!-- workspace -->
+      <rect x="228" y="16" width="136" height="44" rx="10" fill="#0F172A" stroke="#818CF8" stroke-width="1.5"/>
+      <text x="296" y="36" text-anchor="middle" fill="#E0E7FF">workspace</text>
+      <text x="296" y="51" text-anchor="middle" fill="#64748B" font-size="10">7 jailed fs tools</text>
+
+      <!-- web -->
+      <rect x="8" y="172" width="128" height="44" rx="10" fill="#0F172A" stroke="#34D399" stroke-width="1.5"/>
+      <text x="72" y="192" text-anchor="middle" fill="#D1FAE5">web</text>
+      <text x="72" y="207" text-anchor="middle" fill="#64748B" font-size="10">3 SSRF-safe tools</text>
+
+      <!-- desktop + external -->
+      <rect x="228" y="172" width="136" height="44" rx="10" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="296" y="192" text-anchor="middle" fill="#FEF3C7">desktop + ext</text>
+      <text x="296" y="207" text-anchor="middle" fill="#64748B" font-size="10">9 OS + stdio/http</text>
+    </g>
+
+    <!-- Center Hub -->
+    <rect x="111" y="84" width="144" height="64" rx="14" fill="#172554" stroke="url(#accent)" stroke-width="2.2"/>
+    <text x="183" y="112" text-anchor="middle" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700">McpHub</text>
+    <text x="183" y="133" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Policy · Confirm · Audit</text>
+  </g>
+</svg>

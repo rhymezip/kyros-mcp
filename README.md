@@ -1,37 +1,98 @@
-# kyros-mcp
+<p align="center">
+  <img src="assets/banner.svg" alt="kyros-mcp — Cross-Platform MCP Host, Policy Gateway &amp; Modular Server Suite" width="100%" />
+</p>
 
-Cross-platform MCP host, fail-closed policy gateway, and modular built-in server suite for Python 3.12+ (Linux, Windows, macOS).
+<p align="center">
+  <a href="https://github.com/rhymezip/kyros-mcp/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rhymezip/kyros-mcp/ci.yml?label=CI%20(Linux%20%7C%20Win%20%7C%20macOS)&style=flat-square" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+" />
+  <img src="https://img.shields.io/badge/MCP%20SDK-2.3.0-818CF8?style=flat-square" alt="MCP SDK 2.3.0" />
+  <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-0EA5E9?style=flat-square" alt="Platforms" />
+  <img src="https://img.shields.io/badge/mypy-strict-10B981?style=flat-square" alt="mypy strict" />
+  <img src="https://img.shields.io/badge/ruff-0%20errors-F59E0B?style=flat-square" alt="ruff clean" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748B?style=flat-square" alt="MIT License" /></a>
+</p>
 
-[Türkçe Dokümantasyon (README.tr.md)](README.tr.md) · [Architecture & Security](ARCHITECTURE.md)
+<p align="center">
+  <strong>English</strong> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="ARCHITECTURE.md">Architecture</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
-## Features
+---
 
-- **Universal `McpHub`**: Unifies in-process built-in servers and external `stdio` / `streamable-http` MCP servers behind one catalog and execution gateway.
-- **Fail-Closed Policy Gateway**: Capability-gated execution (`allow_write`, `allow_network`, `allow_private_data`, `allow_external_servers`, `max_risk`, `denied_tools`, `allowed_servers`) using trusted host-side `ExecutionContext`.
-- **One-Time Confirmation Tokens**: High-risk and confirmation-gated tools issue cryptographic challenges bound to `session_id`, `operation_id`, `tool_name`, `arguments_sha256`, and server fingerprint.
-- **25 Built-In Cross-Platform Tools**: Modular `system`, `workspace`, `web`, and `desktop` servers with strict Pydantic v2 (`extra="forbid"`) schemas and verified `Evidence`.
-- **LLM & MCP Client Ready**: Exports OpenAI / Gemma / `llama-server` and Anthropic tool schemas, or exposes any built-in server over `stdio` via `kyros-mcp serve`.
-- **Secret-Redacting Audit Log**: In-memory ring buffer + pluggable sinks that scrub API keys, Bearer tokens, PEM blocks, and URL credentials.
+## What Is `kyros-mcp`?
+
+`kyros-mcp` is a standalone, cross-platform (**Linux, Windows, macOS**) **MCP Host, Fail-Closed Security Gateway, and Modular Server Suite** written in strictly typed Python 3.12+.
+
+It has **zero UI, audio, or LLM lock-in** — plug in any local/cloud LLM (`llama-server`, Gemma 4, OpenAI, Claude), any voice engine (e.g. `locavoice`), or any external 3rd-party MCP server behind one verified permission, confirmation, and audit boundary.
+
+```mermaid
+flowchart LR
+    A["LLM / Voice Agent / CLI"] --> B["McpHub (Policy · Confirmation · Validation · Audit)"]
+    B --> C["system (6 tools)"]
+    B --> D["workspace (7 jailed tools)"]
+    B --> E["web (3 SSRF-safe tools)"]
+    B --> F["desktop (9 OS-adapted tools)"]
+    B --> G["External 3rd-Party MCPs (stdio / HTTP)"]
+```
+
+### Key Capabilities
+
+- **Universal `McpHub`**: Unifies in-process built-in servers and external `stdio` / `streamable-http` MCP servers behind one catalog, schema exporter, and execution gateway.
+- **Default-Deny, Fail-Closed Gateway**: Explicit capability gates (`allow_write`, `allow_network`, `allow_private_data`, `allow_external_servers`, `max_risk`, `denied_tools`, `allowed_servers`) evaluated strictly on host-owned `ExecutionContext`.
+- **One-Time Cryptographic Confirmation**: High-risk / confirmation-gated tools issue single-use tokens bound to `(session_id, operation_id, tool_name, arguments_sha256, server_name)` with TTL expiry.
+- **25 Cross-Platform Built-In Tools**: Modular `system`, `workspace`, `web`, and `desktop` servers with Pydantic v2 (`extra="forbid"`) schemas and verified `Evidence`.
+- **Dual-Mode Ready**: Use as a Python library (`list_openai_tools()` / `list_anthropic_tools()` / `call_tool()`) **or** run any built-in server standalone over `stdio` (`kyros-mcp serve <server>`) for Claude Desktop, Cursor, or Antigravity.
+- **Secret-Redacting Audit Log**: Scrubs API keys, Bearer tokens, PEM blocks, and URL credentials automatically while preserving SHA-256 file digests.
+
+---
 
 ## Quickstart
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/rhymezip/kyros-mcp.git
 cd kyros-mcp
 uv sync --group dev
 
-# Inspect environment, configured servers, and backend availability
+# 1. Inspect OS, MCP SDK, built-in servers, and desktop backend readiness
 uv run kyros-mcp doctor
 
-# List discovered tools (table, openai, anthropic, or json)
+# 2. List all discovered tools (table, openai, anthropic, or json)
 uv run kyros-mcp list --format table
 
-# Execute a read-only tool
+# 3. Run a verified read-only tool
 uv run kyros-mcp call system__get_cpu_memory
 
-# Serve a built-in MCP server over stdio for Claude Desktop / Cursor / Antigravity
+# 4. Run any built-in server as a standalone stdio MCP server
 uv run kyros-mcp serve system
 ```
+
+<details>
+<summary><strong>Sample <code>kyros-mcp doctor</code> output</strong></summary>
+
+```text
+kyros-mcp doctor
+  Python      : 3.13.15 (CPython)
+  Platform    : Linux (x86_64)
+  MCP SDK     : 2.3.0
+  Config      : default
+  Workspace   : (not set)
+  Hub Healthy : True
+  Desktop     : available=True (platform=linux)
+
+SERVER     KIND     TRANSPORT   CONNECTED  TOOLS  ERROR
+---------  -------  ----------  ---------  -----  -----
+system     builtin  in-process  yes        6      -
+workspace  builtin  in-process  yes        7      -
+web        builtin  in-process  yes        3      -
+desktop    builtin  in-process  yes        9      -
+```
+
+</details>
+
+---
 
 ## 3-Line Python Usage
 
@@ -43,14 +104,28 @@ async def main() -> None:
     async with McpHub.from_config(HubConfig()) as hub:
         tools = await hub.list_openai_tools()
         outcome = await hub.call_tool("system__get_cpu_memory", {})
-        print(len(tools), outcome.status, outcome.data)
+        print(len(tools), outcome.status, outcome.message)
 
 asyncio.run(main())
 ```
 
-See [examples/agent_loop.py](examples/agent_loop.py) for a complete OpenAI-compatible (`llama-server` / Gemma 4 / OpenAI API) + voice I/O integration loop with confirmation handling and verified `Evidence` output.
+See [examples/agent_loop.py](examples/agent_loop.py) for a complete OpenAI-compatible (`llama-server` / Gemma 4 / OpenAI API) + voice I/O loop with interactive confirmation handling and verified `Evidence` output.
 
-## Built-In Modular Server Matrix (25 Tools)
+---
+
+## Built-In Modular Servers (25 Tools)
+
+Each server is independent and can be enabled/disabled individually via config:
+
+| Server | Tools | Cross-Platform Implementation | Security Boundary |
+| :--- | :---: | :--- | :--- |
+| **`system`** | **6** | Pure Python + `psutil` (Linux / Win / macOS) | Read-only; never exposes process `cmdline` or `environ` |
+| **`workspace`** | **7** | `pathlib` + atomic `os.replace` (Linux / Win / macOS) | Host-owned root jail; blocks `..`, Windows drive/UNC, symlinks & `.git`; `expected_sha256` + conflict-checked rollback |
+| **`web`** | **3** | `httpx` + stdlib `html.parser` (Linux / Win / macOS) | SSRF guard (blocks private/loopback/link-local/`169.254.169.254`), DNS-rebinding IP pinning (`Host` + `sni_hostname`), redirect re-validation, 512 KiB stream cap |
+| **`desktop`** | **9** | Pluggable `linux.py` / `windows.py` / `macos.py` adapters | Zero `shell=True`, zero hardcoded app brands, graceful `unsupported` when optional OS tools are absent |
+
+<details>
+<summary><strong>Full 25-tool matrix (click to expand)</strong></summary>
 
 All built-in tools use canonical `<server>__<action>` names and validate inputs with Pydantic v2 (`extra="forbid"`).
 
@@ -82,38 +157,37 @@ All built-in tools use canonical `<server>__<action>` names and validate inputs 
 | `desktop` | `desktop__media_control` | `write` | `low` | `side_effect="system"` | Yes | Yes | Yes |
 | `desktop` | `desktop__notify` | `write` | `low` | `side_effect="local"` | Yes | Yes | Yes |
 
-Desktop tools degrade gracefully (`supported=False` / `unsupported`) when an optional OS CLI utility (e.g., `wl-paste`, `playerctl`, `notify-send`) is absent on Linux.
+</details>
 
-## CLI Reference
+---
+
+## CLI Reference & External MCP Plugins
 
 ```bash
-# Diagnostics with optional config file and JSON output
+# Diagnostics with config file + JSON output
 kyros-mcp --config examples/kyros-mcp.example.toml doctor --json
 
 # Export tool definitions for OpenAI / Gemma / llama-server or Anthropic
 kyros-mcp list --format openai
 kyros-mcp list --format anthropic
 
-# Run a tool with explicit workspace jail and confirmation
+# Run workspace tools with explicit root jail (and optional write + ledger persistence)
 kyros-mcp call workspace__list_tree --workspace . --args '{"path": ".", "max_depth": 2}'
+kyros-mcp call workspace__write_file --workspace /tmp/demo --writable --ledger-file /tmp/ledger.json \
+  --args '{"path": "hello.txt", "content": "hello"}'
+
+# Confirmation-gated call
 kyros-mcp call desktop__open_url --args '{"url": "https://example.com"}' --confirm
 
-# Run a standalone stdio MCP server
+# Expose any built-in server over stdio
 kyros-mcp serve workspace --workspace /path/to/repo --writable
 ```
 
-## Plugging In External MCP Servers
+### Plugging In 3rd-Party MCP Servers
 
-`HubConfig` loads either `kyros-mcp.toml` (`HubConfig.from_toml`) or Claude/Cursor-compatible `mcp_servers.json` (`HubConfig.from_mcp_json`).
+`HubConfig` loads both `kyros-mcp.toml` ([examples/kyros-mcp.example.toml](examples/kyros-mcp.example.toml)) and Claude/Cursor-compatible `mcp_servers.json` ([examples/mcp_servers.example.json](examples/mcp_servers.example.json)). External servers stay disabled until `permissions.allow_external_servers = true` and are automatically namespaced as `<server_name>__<tool_name>` with size caps, timeout, cancellation, and secret redaction.
 
-- TOML template: [examples/kyros-mcp.example.toml](examples/kyros-mcp.example.toml)
-- JSON template: [examples/mcp_servers.example.json](examples/mcp_servers.example.json)
-
-External servers are disabled by default (`permissions.allow_external_servers = false`) and run over `StdioServerConnection` or `HttpServerConnection` (`https://` or loopback `http://` only, redirects blocked by default). External tools are automatically namespaced as `<server_name>__<tool_name>` and wrapped into bounded `ToolOutcome` objects.
-
-## Connecting Claude Desktop, Cursor, or Antigravity
-
-Point your MCP client at `kyros-mcp serve <server>` over `stdio`:
+### Connecting Claude Desktop, Cursor, or Antigravity
 
 ```json
 {
@@ -130,12 +204,33 @@ Point your MCP client at `kyros-mcp serve <server>` over `stdio`:
 }
 ```
 
-## Security Model Overview
+---
 
-1. **Default-Deny Permissions**: `Permissions()` starts with `allow_write=False`, `allow_network=False`, `allow_private_data=False`, and `allow_external_servers=False`.
-2. **Trusted `ExecutionContext`**: Session IDs, operation IDs, caller identity, and confirmation state live exclusively on host-created `ExecutionContext` objects and are never accepted from model arguments.
-3. **One-Time Confirmation Challenges**: Calling a high-risk or `requires_confirmation=True` tool without a valid `confirmation_id` returns `status="confirmation_required"` and a single-use token bound to exact canonical argument hashes.
-4. **Root Jail & SSRF Guards**: `workspace` tools require an explicit host-side `WorkspaceGrant` and validate every path and parent symlink against the root; `web` tools block private/loopback/link-local IPs (`169.254.169.254`, `127.0.0.1`, `[::1]`, `::ffff:127.0.0.1`) on initial requests and every redirect hop.
-5. **Fail-Closed Verification**: Effectful built-in tools must report `effect_state="verified"` with at least one `Evidence(verified=True)`; invalid wire payloads, control-field smuggling, or oversized outputs fail closed with `retryable=False`.
+## Repository Structure
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for diagrams and extension guides.
+```text
+kyros-mcp/
+├── src/kyros_mcp/
+│   ├── core/        # Contracts (ToolOutcome, Evidence, ExecutionContext), specs, secret-redacting audit log
+│   ├── security/    # RBAC PolicyEngine, one-time ConfirmationManager, wire validation, workspace_guard
+│   ├── hub/         # HubConfig (TOML/JSON), transports (in-process/stdio/http), McpHub
+│   ├── servers/     # Modular built-in servers: system, workspace, web, desktop
+│   ├── backends/    # Cross-platform desktop adapters (linux, windows, macos) + phonetic fuzzy matcher
+│   └── cli.py       # doctor, list, call, serve (standalone stdio server)
+├── tests/           # 115 isolated + live stdio subprocess tests
+├── examples/        # agent_loop.py, kyros-mcp.example.toml, mcp_servers.example.json
+├── ARCHITECTURE.md  # Detailed trust boundaries, diagrams & extension guide
+└── .github/         # Linux / Windows / macOS CI matrix (pytest + ruff + mypy)
+```
+
+---
+
+## Development & License
+
+```bash
+uv run pytest -v
+uv run ruff check src tests examples
+uv run mypy src examples/agent_loop.py
+```
+
+Released under the [MIT License](LICENSE). See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md), and [CONTRIBUTING.md](CONTRIBUTING.md) for deep technical details.
